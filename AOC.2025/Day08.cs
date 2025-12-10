@@ -6,6 +6,9 @@ public class Day08
 
     [Fact]
     public void Part1() => Solve1(_input).Should().Be(153328);
+
+    [Fact]
+    public void Part2() => Solve2(_input).Should().Be(6095621910);
     
     private static int Solve1(string[] input)
     {
@@ -24,6 +27,26 @@ public class Day08
             .OrderByDescending(set => set.Count)
             .Take(3)
             .Aggregate(1, (a, b) => a * b.Count);
+    }
+
+    private static decimal Solve2(string[] input)
+    {
+        var points = ParsePoints(input);
+        var componentCount = points.Length;
+        var setOf = points.ToDictionary(p => p, p => new HashSet<Point>([p]));
+        var result = 0m;
+
+        foreach (var (a, b) in GetOrderedPairs(points).TakeWhile(_ => componentCount > 1))
+        {
+            if (setOf[a] != setOf[b])
+            {
+                Connect(a, b, setOf);
+                result = a.X * b.X;
+                componentCount--;
+            }
+        }
+
+        return result;
     }
     
     private static void Connect(Point a, Point b, Dictionary<Point, HashSet<Point>> setOf)

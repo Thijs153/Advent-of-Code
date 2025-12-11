@@ -12,8 +12,7 @@ public class Day11
     {
         var devices = Parse(_input);
 
-        (
-            
+        var res = (
             PathCount(devices, "svr", "fft", []) *
             PathCount(devices, "fft", "dac", []) *
             PathCount(devices, "dac", "out", []) +
@@ -21,8 +20,9 @@ public class Day11
             PathCount(devices, "svr", "dac", []) *
             PathCount(devices, "dac", "fft", []) *
             PathCount(devices, "fft", "out", [])
+        );
             
-        ).Should().Be(287039700129600L);
+        res.Should().Be(287039700129600L);
     }
     
     private static long PathCount(

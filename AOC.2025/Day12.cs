@@ -25,17 +25,12 @@ public class Day12
             select new Todo(nums[0], nums[1], nums[2..])
         ).ToArray();
 
-        var result = 0;
-        foreach (var todo in todos)
-        {
-            var areaNeeded = Enumerable.Zip(todo.Counts, areas).Sum(p => p.First * p.Second);
-            if (areaNeeded <= todo.Width * todo.Height)
-            {
-                result++;
-            }
-        }
-
-        return result;
+        return (
+            from todo in todos
+            let areaNeeded = Enumerable.Zip(todo.Counts, areas).Sum(p => p.First * p.Second)
+            where areaNeeded <= todo.Width * todo.Height
+            select todo
+        ).Count();
     }
 
     private record Todo(int Width, int Height, int[] Counts);
